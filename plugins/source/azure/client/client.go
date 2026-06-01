@@ -281,7 +281,10 @@ func New(ctx context.Context, logger zerolog.Logger, s *spec.Spec) (schema.Clien
 		}
 	}
 
-	log.SetListener(nil)
+	log.SetEvents(log.EventRetryPolicy)
+	log.SetListener(func(e log.Event, s string) {
+		c.Logger().Debug().Str("event", string(e)).Msg(s)
+	})
 
 	// if subscription are not specified discover subscriptions with default credentials
 	if len(c.subscriptions) == 0 {
