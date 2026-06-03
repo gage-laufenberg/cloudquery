@@ -46,6 +46,11 @@ type Spec struct {
 	// Retry options to pass to the Azure Go SDK, see more details
 	// [here](https://github.com/Azure/azure-sdk-for-go/blob/f951bf52fb68cbb978b7b95d41147693c1863366/sdk/azcore/policy/policy.go#L86).
 	RetryOptions *RetryOptions `json:"retry_options"`
+
+	// Maximum number of storage containers to sync per storage account.
+	// 0 (the default) means no cap. Useful for limiting per-account work
+	// when individual accounts contain many millions of containers.
+	MaxStorageContainersPerAccount int `json:"max_storage_containers_per_account" jsonschema:"minimum=0"`
 }
 
 var (

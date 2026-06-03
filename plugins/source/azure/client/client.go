@@ -319,6 +319,10 @@ func (c *Client) Logger() *zerolog.Logger {
 	return &c.logger
 }
 
+func (c *Client) MaxStorageContainersPerAccount() int {
+	return c.pluginSpec.MaxStorageContainersPerAccount
+}
+
 func (c *Client) ID() string {
 	if c.ResourceGroup != "" {
 		return fmt.Sprintf("subscriptions/%s/resourceGroups/%s", c.SubscriptionId, c.ResourceGroup)

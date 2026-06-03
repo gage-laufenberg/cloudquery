@@ -19,12 +19,27 @@ func fetchContainers(ctx context.Context, meta schema.ClientMeta, parent *schema
 	if err != nil {
 		return err
 	}
+	maxContainers := cl.MaxStorageContainersPerAccount()
 	pager := svc.NewListPager(group, *item.Name, nil)
+	count := 0
 	for pager.More() {
 		p, err := pager.NextPage(ctx)
 		if err != nil {
 			return err
 		}
+		if maxContainers > 0 && count+len(p.Value) > maxContainers {
+			remaining := maxContainers - count
+			if remaining > 0 {
+				res <- p.Value[:remaining]
+			}
+			cl.Logger().Warn().
+				Str("account", *item.Name).
+				Str("resource_group", group).
+				Int("max_containers", maxContainers).
+				Msg("storage container sync capped at configured maximum; remaining containers skipped")
+			return nil
+		}
+		count += len(p.Value)
 		res <- p.Value
 	}
 	return nil
