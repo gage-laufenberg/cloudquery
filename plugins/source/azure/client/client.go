@@ -281,7 +281,7 @@ func New(ctx context.Context, logger zerolog.Logger, s *spec.Spec) (schema.Clien
 		}
 	}
 
-	log.SetEvents(log.EventRetryPolicy)
+	log.SetEvents(log.EventRetryPolicy, log.EventRequest, log.EventResponse)
 	log.SetListener(func(e log.Event, s string) {
 		c.Logger().Debug().Str("event", string(e)).Msg(s)
 	})
